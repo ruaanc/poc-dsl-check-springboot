@@ -3,7 +3,6 @@ package com.example.ecommerce.check.antlr4;
 import com.example.ecommerce.check.antlr4.gen.CheckGrammarBaseVisitor;
 import com.example.ecommerce.check.antlr4.gen.CheckGrammarParser;
 import com.example.ecommerce.check.utils.CheckHelper;
-import com.example.ecommerce.check.TestHelper;
 import com.example.ecommerce.check.utils.ConverterUtil;
 
 import java.lang.reflect.Field;

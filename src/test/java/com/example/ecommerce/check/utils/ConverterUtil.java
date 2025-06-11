@@ -1,9 +1,7 @@
 package com.example.ecommerce.check.utils;
 
-import java.lang.reflect.Method;
-import java.util.ArrayList;
+import java.time.Instant;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -36,6 +34,7 @@ public class ConverterUtil {
             return s.charAt(0);
         });
         CONVERTERS.put(Character.class, CONVERTERS.get(char.class));
+        CONVERTERS.put(Instant.class, Instant::parse);
     }
 
     public static Object convert(Class<?> type, String value) {

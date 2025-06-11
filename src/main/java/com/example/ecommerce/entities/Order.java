@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import com.example.ecommerce.annotation.Check;
 import com.example.ecommerce.entities.enums.OrderStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
@@ -60,14 +61,17 @@ public class Order implements Serializable {
 		return id;
 	}
 
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
+
 
 	public Instant getMoment() {
 		return moment;
 	}
 
+	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
 	public void setMoment(Instant moment) {
 		this.moment = moment;
 	}
