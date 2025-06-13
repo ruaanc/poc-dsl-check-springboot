@@ -8,4 +8,5 @@ import java.lang.annotation.*;
 public @interface Check {
     String validation();
     String[] args() default {};
+    String mockValues() default "{}";
 }

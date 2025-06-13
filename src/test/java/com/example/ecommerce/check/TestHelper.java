@@ -14,13 +14,14 @@ import org.reflections.scanners.Scanners;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Map;
 import java.util.Set;
 
 public class TestHelper {
 
     private static final Logger logger = LogManager.getLogger(TestHelper.class);
 
-    public static void methodExecute(Object clazz, Method method, Check check, Object[] parsedArgs) {
+    public static void methodExecute(Object clazz, Method method, Check check, Object[] parsedArgs, Map<String, Object> mock) {
         try {
             if(method.getReturnType().equals(Void.TYPE)) {
                 method.invoke(clazz, parsedArgs);
