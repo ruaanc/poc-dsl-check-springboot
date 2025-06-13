@@ -3,6 +3,7 @@ package com.example.ecommerce.entities;
 import java.io.Serializable;
 import java.util.Objects;
 
+import com.example.ecommerce.annotation.Check;
 import com.example.ecommerce.entities.pk.OrderItemPK;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -54,6 +55,7 @@ public class OrderItem implements Serializable {
 		return quantity;
 	}
 
+	@Check(validation = "check-effect quantity 1", args = { "1" })
 	public void setQuantity(Integer quantity) {
 		this.quantity = quantity;
 	}
@@ -62,6 +64,7 @@ public class OrderItem implements Serializable {
 		return price;
 	}
 
+	@Check(validation = "check-effect price 150.20", args = { "150.20" })
 	public void setPrice(Double price) {
 		this.price = price;
 	}

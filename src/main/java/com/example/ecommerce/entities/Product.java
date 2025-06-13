@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import com.example.ecommerce.annotation.Check;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -54,6 +55,7 @@ public class Product implements Serializable {
 		return id;
 	}
 
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -62,6 +64,7 @@ public class Product implements Serializable {
 		return name;
 	}
 
+	@Check(validation = "check-effect name Product", args = { "Product" })
 	public void setName(String name) {
 		this.name = name;
 	}
@@ -70,6 +73,7 @@ public class Product implements Serializable {
 		return description;
 	}
 
+	@Check(validation = "check-effect description product_description", args = { "product_description" })
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -78,6 +82,7 @@ public class Product implements Serializable {
 		return price;
 	}
 
+	@Check(validation = "check-effect price 100.25", args = { "100.25" })
 	public void setPrice(Double price) {
 		this.price = price;
 	}
@@ -86,6 +91,7 @@ public class Product implements Serializable {
 		return imgUrl;
 	}
 
+	@Check(validation = "check-effect imgUrl \"https://example.jpg\"", args = { "https://example.jpg" })
 	public void setImgUrl(String imgUrl) {
 		this.imgUrl = imgUrl;
 	}

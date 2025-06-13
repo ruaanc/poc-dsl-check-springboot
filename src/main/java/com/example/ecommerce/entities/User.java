@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.example.ecommerce.annotation.Check;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -48,6 +49,7 @@ public class User implements Serializable {
 		return id;
 	}
 
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -56,6 +58,7 @@ public class User implements Serializable {
 		return name;
 	}
 
+	@Check(validation = "check-effect name user_name", args = { "user_name" })
 	public void setName(String name) {
 		this.name = name;
 	}
@@ -64,6 +67,7 @@ public class User implements Serializable {
 		return email;
 	}
 
+	@Check(validation = "check-effect email user_email", args = { "user_email" })
 	public void setEmail(String email) {
 		this.email = email;
 	}
@@ -72,6 +76,7 @@ public class User implements Serializable {
 		return phone;
 	}
 
+	@Check(validation = "check-effect phone \"819999-9999\"", args = { "819999-9999" })
 	public void setPhone(String phone) {
 		this.phone = phone;
 	}
@@ -80,6 +85,7 @@ public class User implements Serializable {
 		return password;
 	}
 
+	@Check(validation = "check-effect password user_password", args = { "user_password" })
 	public void setPassword(String password) {
 		this.password = password;
 	}

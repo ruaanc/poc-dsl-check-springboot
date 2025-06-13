@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.Instant;
 import java.util.Objects;
 
+import com.example.ecommerce.annotation.Check;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -44,6 +45,7 @@ public class Payment implements Serializable {
 		return id;
 	}
 
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -52,6 +54,7 @@ public class Payment implements Serializable {
 		return moment;
 	}
 
+	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
 	public void setMoment(Instant moment) {
 		this.moment = moment;
 	}
