@@ -12,6 +12,7 @@ import org.reflections.Reflections;
 import org.reflections.scanners.Scanners;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
@@ -21,13 +22,26 @@ public class TestHelper {
 
     private static final Logger logger = LogManager.getLogger(TestHelper.class);
 
-    public static void methodExecute(Object clazz, Method method, Check check, Object[] parsedArgs, Map<String, Object> mock) {
+    public static void methodExecute(Method method, Check check, Object[] parsedArgs, Map<String,
+            Object> mock) throws IllegalAccessException, NoSuchFieldException {
+
+        Object classInstance = TestHelper.getMethodClass(method);
+
+        for (Map.Entry<String, Object> entry : mock.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            Field field = method.getDeclaringClass().getDeclaredField(key);
+            field.setAccessible(true);
+            field.set(classInstance, ConverterUtil.convert(field.getType(), String.valueOf(value)));
+        }
+
         try {
             if(method.getReturnType().equals(Void.TYPE)) {
-                method.invoke(clazz, parsedArgs);
-                DSLRunner.execute(check.validation(), method, clazz);
+                method.invoke(classInstance, parsedArgs);
+                DSLRunner.execute(check.validation(), method, classInstance);
             } else {
-                DSLRunner.execute(String.format(check.validation(), method.invoke(clazz, parsedArgs)), method, clazz);
+                DSLRunner.execute(String.format(check.validation(), method.invoke(classInstance, parsedArgs)), method,
+                        classInstance);
             }
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);

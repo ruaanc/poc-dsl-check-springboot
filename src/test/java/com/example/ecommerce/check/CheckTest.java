@@ -25,14 +25,12 @@ class CheckTest {
                     String[] args = check.args();
 
                     Object[] parsedArgs = TestHelper.parseArguments(args, method.getParameterTypes());
-
-                    Object instance = TestHelper.getMethodClass(method);
                     Map<String, Object> mock = new HashMap<>();
                     if(!check.mockValues().equals("{}")) {
                         mock = JsonUtil.readJsonString(check.mockValues());
                     }
-                    TestHelper.methodExecute(instance, method, check, parsedArgs, mock);
-                } catch (JsonProcessingException e) {
+                    TestHelper.methodExecute(method, check, parsedArgs, mock);
+                } catch (JsonProcessingException | NoSuchFieldException | IllegalAccessException e) {
                     throw new RuntimeException(e);
                 }
             });

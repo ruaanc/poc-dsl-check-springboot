@@ -40,7 +40,7 @@ public class Category implements Serializable {
 		this.name = name;
 	}
 
-	@Check(validation = "check-expect %s 4", mockValues = "{ \"id\": 1 }")
+	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
