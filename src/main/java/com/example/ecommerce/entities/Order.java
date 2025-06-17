@@ -57,6 +57,7 @@ public class Order implements Serializable {
 		this.client = client;
 	}
 
+	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
@@ -67,6 +68,7 @@ public class Order implements Serializable {
 	}
 
 
+	@Check(validation = "check-expect %s \"2025-06-11T14:30:00Z\"", mockValues = "{ \"moment\": \"2025-06-11T14:30:00Z\" }")
 	public Instant getMoment() {
 		return moment;
 	}

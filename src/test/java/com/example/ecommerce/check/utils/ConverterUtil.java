@@ -62,4 +62,12 @@ public class ConverterUtil {
             return target;
         }
     }
+
+    public static Object convertToStringIfNotNumeric(Object valor) {
+        if (valor instanceof Number) {
+            return valor;
+        }
+        String str = String.valueOf(valor);
+        return "\"" + str.replace("\"", "\\\"") + "\"";
+    }
 }

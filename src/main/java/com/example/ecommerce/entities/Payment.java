@@ -41,6 +41,7 @@ public class Payment implements Serializable {
 		this.order = order;
 	}
 
+	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
@@ -50,6 +51,7 @@ public class Payment implements Serializable {
 		this.id = id;
 	}
 
+	@Check(validation = "check-expect %s \"2025-06-11T14:30:00Z\"", mockValues = "{ \"moment\": \"2025-06-11T14:30:00Z\" }")
 	public Instant getMoment() {
 		return moment;
 	}

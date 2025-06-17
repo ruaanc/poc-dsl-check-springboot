@@ -46,11 +46,12 @@ public class OrderItem implements Serializable {
 	public Product getProduct() {
 		return id.getProduct();
 	}
-	
+
 	public void setProduct(Product product){
 		id.setProduct(product);
 	}
 
+	@Check(validation = "check-expect %s 2", mockValues = "{ \"quantity\": 2 }")
 	public Integer getQuantity() {
 		return quantity;
 	}
@@ -60,6 +61,7 @@ public class OrderItem implements Serializable {
 		this.quantity = quantity;
 	}
 
+	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
 	public Double getPrice() {
 		return price;
 	}
@@ -68,7 +70,8 @@ public class OrderItem implements Serializable {
 	public void setPrice(Double price) {
 		this.price = price;
 	}
-	
+
+	@Check(validation = "check-expect %s 5.00", mockValues = "{ \"price\": 2.50, \"quantity\": 2 }")
 	public Double getSubTotal() {
 		return price * quantity;
 	}

@@ -50,6 +50,7 @@ public class Category implements Serializable {
 		this.id = id;
 	}
 
+	@Check(validation = "check-expect %s category_name", mockValues = "{ \"name\": \"category_name\" }")
 	public String getName() {
 		return name;
 	}

@@ -40,7 +40,10 @@ public class TestHelper {
                 method.invoke(classInstance, parsedArgs);
                 DSLRunner.execute(check.validation(), method, classInstance);
             } else {
-                DSLRunner.execute(String.format(check.validation(), method.invoke(classInstance, parsedArgs)), method,
+                Object methodResponse = ConverterUtil.convertToStringIfNotNumeric(method.invoke(classInstance, parsedArgs));
+                DSLRunner.execute(
+                        String.format(check.validation(), methodResponse),
+                        method,
                         classInstance);
             }
         } catch (IllegalAccessException | InvocationTargetException e) {

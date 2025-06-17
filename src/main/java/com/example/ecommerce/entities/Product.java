@@ -51,6 +51,7 @@ public class Product implements Serializable {
 		this.imgUrl = imgUrl;
 	}
 
+	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
@@ -60,6 +61,7 @@ public class Product implements Serializable {
 		this.id = id;
 	}
 
+	@Check(validation = "check-expect %s product_name", mockValues = "{ \"name\": \"product_name\" }")
 	public String getName() {
 		return name;
 	}
@@ -69,6 +71,7 @@ public class Product implements Serializable {
 		this.name = name;
 	}
 
+	@Check(validation = "check-expect %s product_description", mockValues = "{ \"description\": \"product_description\" }")
 	public String getDescription() {
 		return description;
 	}
@@ -78,6 +81,7 @@ public class Product implements Serializable {
 		this.description = description;
 	}
 
+	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
 	public Double getPrice() {
 		return price;
 	}
@@ -87,6 +91,7 @@ public class Product implements Serializable {
 		this.price = price;
 	}
 
+	@Check(validation = "check-expect %s \"https://example.jpg\"", mockValues = "{ \"imgUrl\": \"https://example.jpg\" }")
 	public String getImgUrl() {
 		return imgUrl;
 	}
