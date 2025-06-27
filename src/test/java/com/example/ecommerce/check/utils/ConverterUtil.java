@@ -1,7 +1,10 @@
 package com.example.ecommerce.check.utils;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -37,11 +40,16 @@ public class ConverterUtil {
         CONVERTERS.put(Instant.class, Instant::parse);
     }
 
-    public static Object convert(Class<?> type, String value) {
-        Function<String, ?> converter = CONVERTERS.get(type);
+    public static Object convert(Class<?> type, Object value) {
+       Function<String, ?> converter = CONVERTERS.get(type);
         if (converter != null) {
-            return converter.apply(value);
+            return converter.apply((String) value);
         }
+
+        if(value instanceof LinkedHashMap<?,?>) {
+            return JsonUtil.convertMapToObject((Map<String, Object>) value, type);
+        }
+
         throw new IllegalArgumentException("Unsupported type for conversion: " + type.getName());
     }
 
@@ -63,11 +71,17 @@ public class ConverterUtil {
         }
     }
 
-    public static Object convertToStringIfNotNumeric(Object valor) {
-        if (valor instanceof Number) {
-            return valor;
+    public static Object convertNonNumberToQuotedString(Object value) throws JsonProcessingException {
+        if (value instanceof Number) {
+            return value;
         }
-        String str = String.valueOf(valor);
-        return "\"" + str.replace("\"", "\\\"") + "\"";
+
+        if(value instanceof String) {
+            String str = String.valueOf(value);
+            return "\"" + str.replace("\"", "\\\"") + "\"";
+        }
+
+        return String.format("\"%s\"", JsonUtil.jsonToString(value));
+
     }
 }

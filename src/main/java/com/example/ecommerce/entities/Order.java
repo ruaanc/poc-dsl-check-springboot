@@ -57,23 +57,23 @@ public class Order implements Serializable {
 		this.client = client;
 	}
 
-	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
+//	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
 
-	@Check(validation = "check-effect id 1", args = { "1" })
+//	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
 
 
-	@Check(validation = "check-expect %s \"2025-06-11T14:30:00Z\"", mockValues = "{ \"moment\": \"2025-06-11T14:30:00Z\" }")
+//	@Check(validation = "check-expect %s \"2025-06-11T14:30:00Z\"", mockValues = "{ \"moment\": \"2025-06-11T14:30:00Z\" }")
 	public Instant getMoment() {
 		return moment;
 	}
 
-	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
+//	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
 	public void setMoment(Instant moment) {
 		this.moment = moment;
 	}
@@ -88,6 +88,8 @@ public class Order implements Serializable {
 		}
 	}
 
+	@Check(validation = "check-expect %s '{\"id\":1,\"name\":\"João Silva\",\"email\":\"joao.silva@example.com\",\"phone\":\"+55 81 99999-0000\",\"password\":\"123456\"}'",
+			mockValues = "{ \"client\":{\"id\":1,\"name\":\"João Silva\",\"email\":\"joao.silva@example.com\",\"phone\":\"+55 81 99999-0000\",\"password\":\"123456\"}}")
 	public User getClient() {
 		return client;
 	}

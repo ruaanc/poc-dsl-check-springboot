@@ -91,7 +91,10 @@ public class Interpreter extends CheckGrammarBaseVisitor<Object> {
     @Override
     public Object visitStringExpr(CheckGrammarParser.StringExprContext ctx) {
         String raw = ctx.STRING().getText();
-        return raw.substring(1, raw.length() - 1);
+        if ((raw.startsWith("\"") && raw.endsWith("\"")) || (raw.startsWith("'") && raw.endsWith("'"))) {
+            return raw.substring(1, raw.length() - 1);
+        }
+        return raw;
     }
 
     @Override

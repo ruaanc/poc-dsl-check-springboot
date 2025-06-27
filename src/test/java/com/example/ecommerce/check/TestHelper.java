@@ -5,6 +5,8 @@ import com.example.ecommerce.annotation.Check;
 import com.example.ecommerce.annotation.Checks;
 import com.example.ecommerce.check.antlr4.DSLRunner;
 import com.example.ecommerce.check.utils.ConverterUtil;
+import com.example.ecommerce.check.utils.JsonUtil;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.mockito.Mockito;
@@ -25,30 +27,38 @@ public class TestHelper {
     public static void methodExecute(Method method, Check check, Object[] parsedArgs, Map<String,
             Object> mock) throws IllegalAccessException, NoSuchFieldException {
 
-        Object classInstance = TestHelper.getMethodClass(method);
+        Class<?> clazz = method.getDeclaringClass();
 
-        for (Map.Entry<String, Object> entry : mock.entrySet()) {
-            String key = entry.getKey();
-            Object value = entry.getValue();
-            Field field = method.getDeclaringClass().getDeclaredField(key);
-            field.setAccessible(true);
-            field.set(classInstance, ConverterUtil.convert(field.getType(), String.valueOf(value)));
-        }
+        Object classInstance = mockValues(mock, clazz);
 
         try {
             if(method.getReturnType().equals(Void.TYPE)) {
                 method.invoke(classInstance, parsedArgs);
                 DSLRunner.execute(check.validation(), method, classInstance);
             } else {
-                Object methodResponse = ConverterUtil.convertToStringIfNotNumeric(method.invoke(classInstance, parsedArgs));
+                Object methodResponse = ConverterUtil.convertNonNumberToQuotedString(method.invoke(classInstance, parsedArgs));
                 DSLRunner.execute(
-                        String.format(check.validation(), methodResponse),
+                        String.format(check.validation(), JsonUtil.isJsonString(methodResponse)
+                                ? JsonUtil.wrapWithSingleQuotes(String.valueOf(methodResponse)) : methodResponse),
                         method,
                         classInstance);
             }
-        } catch (IllegalAccessException | InvocationTargetException e) {
+        } catch (IllegalAccessException | InvocationTargetException | JsonProcessingException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static Object mockValues(Map<String, Object> mock, Class<?> clazz)
+            throws NoSuchFieldException, IllegalAccessException {
+        Object classInstance = createInstance(clazz);
+        for (Map.Entry<String, Object> entry : mock.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            Field field = clazz.getDeclaredField(key);
+            field.setAccessible(true);
+            field.set(classInstance, ConverterUtil.convert(field.getType(), value));
+        }
+        return classInstance ;
     }
 
     public static Object[] parseArguments(String[] args, Class<?>[] paramterTypes) {
@@ -78,11 +88,6 @@ public class TestHelper {
         allMethods.addAll(methodWithCheck);
         allMethods.addAll(methodWithChecks);
         return allMethods;
-    }
-
-    public static Object getMethodClass(Method method) {
-        Class<?> clazz = method.getDeclaringClass();
-        return createInstance(clazz);
     }
 
     public static Object createInstance(Class<?> clazz) {

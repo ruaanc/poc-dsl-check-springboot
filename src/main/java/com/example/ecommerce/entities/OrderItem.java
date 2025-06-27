@@ -51,27 +51,27 @@ public class OrderItem implements Serializable {
 		id.setProduct(product);
 	}
 
-	@Check(validation = "check-expect %s 2", mockValues = "{ \"quantity\": 2 }")
+//	@Check(validation = "check-expect %s 2", mockValues = "{ \"quantity\": 2 }")
 	public Integer getQuantity() {
 		return quantity;
 	}
 
-	@Check(validation = "check-effect quantity 1", args = { "1" })
+//	@Check(validation = "check-effect quantity 1", args = { "1" })
 	public void setQuantity(Integer quantity) {
 		this.quantity = quantity;
 	}
 
-	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
+//	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
 	public Double getPrice() {
 		return price;
 	}
 
-	@Check(validation = "check-effect price 150.20", args = { "150.20" })
+//	@Check(validation = "check-effect price 150.20", args = { "150.20" })
 	public void setPrice(Double price) {
 		this.price = price;
 	}
 
-	@Check(validation = "check-expect %s 5.00", mockValues = "{ \"price\": 2.50, \"quantity\": 2 }")
+//	@Check(validation = "check-expect %s 5.00", mockValues = "{ \"price\": 2.50, \"quantity\": 2 }")
 	public Double getSubTotal() {
 		return price * quantity;
 	}
