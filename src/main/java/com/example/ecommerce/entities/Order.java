@@ -62,7 +62,7 @@ public class Order implements Serializable {
 		return id;
 	}
 
-//	@Check(validation = "check-effect id 1", args = { "1" })
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -73,7 +73,7 @@ public class Order implements Serializable {
 		return moment;
 	}
 
-//	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
+	@Check(validation = "check-effect moment \"2025-06-11T14:30:00Z\"", args = { "2025-06-11T14:30:00Z" })
 	public void setMoment(Instant moment) {
 		this.moment = moment;
 	}
