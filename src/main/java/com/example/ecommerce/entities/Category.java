@@ -45,7 +45,7 @@ public class Category implements Serializable {
 		return id;
 	}
 
-//	@Check(validation = "check-effect id 1", args = { "1" })
+	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}

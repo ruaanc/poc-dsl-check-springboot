@@ -41,30 +41,6 @@ public class CheckGrammarBaseListener implements CheckGrammarListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterCheckMemberOf(CheckGrammarParser.CheckMemberOfContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitCheckMemberOf(CheckGrammarParser.CheckMemberOfContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterCheckRange(CheckGrammarParser.CheckRangeContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitCheckRange(CheckGrammarParser.CheckRangeContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
 	@Override public void enterCheckEffect(CheckGrammarParser.CheckEffectContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -72,18 +48,6 @@ public class CheckGrammarBaseListener implements CheckGrammarListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitCheckEffect(CheckGrammarParser.CheckEffectContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterStringExpr(CheckGrammarParser.StringExprContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitStringExpr(CheckGrammarParser.StringExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -113,37 +77,13 @@ public class CheckGrammarBaseListener implements CheckGrammarListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterAddSub(CheckGrammarParser.AddSubContext ctx) { }
+	@Override public void enterStringExpr(CheckGrammarParser.StringExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitAddSub(CheckGrammarParser.AddSubContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterParenExpr(CheckGrammarParser.ParenExprContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitParenExpr(CheckGrammarParser.ParenExprContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void enterMulDiv(CheckGrammarParser.MulDivContext ctx) { }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation does nothing.</p>
-	 */
-	@Override public void exitMulDiv(CheckGrammarParser.MulDivContext ctx) { }
+	@Override public void exitStringExpr(CheckGrammarParser.StringExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
