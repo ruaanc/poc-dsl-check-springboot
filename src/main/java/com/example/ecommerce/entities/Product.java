@@ -51,52 +51,44 @@ public class Product implements Serializable {
 		this.imgUrl = imgUrl;
 	}
 
-//	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
 
-//	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
 
-//	@Check(validation = "check-expect %s product_name", mockValues = "{ \"name\": \"product_name\" }")
 	public String getName() {
 		return name;
 	}
 
-//	@Check(validation = "check-effect name Product", args = { "Product" })
 	public void setName(String name) {
 		this.name = name;
 	}
 
-//	@Check(validation = "check-expect %s product_description", mockValues = "{ \"description\": \"product_description\" }")
 	public String getDescription() {
 		return description;
 	}
 
-//	@Check(validation = "check-effect description product_description", args = { "product_description" })
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
-//	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
+	@Check(validation = "check-expect %s 2.50", mockValues = "{ \"price\": 2.50 }")
 	public Double getPrice() {
 		return price;
 	}
 
-//	@Check(validation = "check-effect price 100.25", args = { "100.25" })
+	@Check(validation = "check-effect price 100.25", args = { "100.25" })
 	public void setPrice(Double price) {
 		this.price = price;
 	}
 
-//	@Check(validation = "check-expect %s \"https://example.jpg\"", mockValues = "{ \"imgUrl\": \"https://example.jpg\" }")
 	public String getImgUrl() {
 		return imgUrl;
 	}
 
-//	@Check(validation = "check-effect imgUrl \"https://example.jpg\"", args = { "https://example.jpg" })
 	public void setImgUrl(String imgUrl) {
 		this.imgUrl = imgUrl;
 	}

@@ -40,7 +40,7 @@ public class Category implements Serializable {
 		this.name = name;
 	}
 
-//	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
+	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
@@ -50,12 +50,12 @@ public class Category implements Serializable {
 		this.id = id;
 	}
 
-//	@Check(validation = "check-expect %s category_name", mockValues = "{ \"name\": \"category_name\" }")
+	@Check(validation = "check-expect %s category_name", mockValues = "{ \"name\": \"category_name\" }")
 	public String getName() {
 		return name;
 	}
 
-//	@Check(validation = "check-effect name Category", args = { "Category" })
+	@Check(validation = "check-effect name Category", args = { "Category" })
 	public void setName(String name) {
 		this.name = name;
 	}

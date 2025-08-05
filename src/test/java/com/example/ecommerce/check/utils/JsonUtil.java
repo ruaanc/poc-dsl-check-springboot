@@ -3,17 +3,24 @@ package com.example.ecommerce.check.utils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import java.util.Map;
 
 public class JsonUtil {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper;
+
+    static {
+        mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    }
 
     private JsonUtil() {}
 
     public static Map<String, Object> readJsonString(String json) throws JsonProcessingException {
-
         return mapper.readValue(json, new TypeReference<>() {});
     }
 
@@ -30,7 +37,6 @@ public class JsonUtil {
     }
 
     public static boolean isJsonString(Object value) {
-
         if (!(value instanceof String)) {
             return false;
         }
@@ -58,12 +64,10 @@ public class JsonUtil {
             return json;
         }
 
-        if((json.startsWith("\"") && json.endsWith("\""))) {
+        if ((json.startsWith("\"") && json.endsWith("\""))) {
             json = json.substring(1, json.length() - 1);
         }
 
         return String.format("'%s'", json);
     }
-
-
 }

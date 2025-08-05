@@ -25,19 +25,24 @@ class CheckTest {
                 .flatMap(method -> {
                     Check[] checks = method.getAnnotationsByType(Check.class);
                     return Arrays.stream(checks).map(check -> {
-                        String displayName = String.format("Test: %s(%s)", method.getName(), String.join(", ", check.args()));
+                        String displayName = String.format(
+                                "Test: %s(%s)", method.getName(),
+                                String.join(", ", check.args()));
                         return dynamicTest(displayName, () -> {
                             try {
                                 String[] args = check.args();
-                                Object[] parsedArgs = TestHelper.parseArguments(args, method.getParameterTypes());
+                                Object[] parsedArgs = TestHelper.parseArguments(args,
+                                        method.getParameterTypes());
 
                                 Map<String, Object> mock = new HashMap<>();
                                 if (!check.mockValues().equals("{}")) {
                                     mock = JsonUtil.readJsonString(check.mockValues());
                                 }
 
-                                TestHelper.methodExecute(method, check, parsedArgs, mock);
-                            } catch (JsonProcessingException | NoSuchFieldException | IllegalAccessException e) {
+                                TestHelper.methodExecute(method, check,
+                                        parsedArgs, mock);
+                            } catch (JsonProcessingException | NoSuchFieldException
+                                     | IllegalAccessException e) {
                                 throw new RuntimeException(e);
                             }
                         });

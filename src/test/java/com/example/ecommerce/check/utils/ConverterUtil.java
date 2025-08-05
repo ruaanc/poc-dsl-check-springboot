@@ -41,12 +41,15 @@ public class ConverterUtil {
     }
 
     public static Object convert(Class<?> type, Object value) {
-       Function<String, ?> converter = CONVERTERS.get(type);
+        Function<String, ?> converter = CONVERTERS.get(type);
         if (converter != null) {
+            if (!(value instanceof String)) {
+                value = String.valueOf(value);
+            }
             return converter.apply((String) value);
         }
 
-        if(value instanceof LinkedHashMap<?,?>) {
+        if (value instanceof LinkedHashMap<?, ?>) {
             return JsonUtil.convertMapToObject((Map<String, Object>) value, type);
         }
 
