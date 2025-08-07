@@ -2,11 +2,14 @@ package com.example.ecommerce.check;
 
 import com.example.ecommerce.annotation.Check;
 import com.example.ecommerce.check.utils.JsonUtil;
+import com.example.ecommerce.utils.CpfUtil;
+import com.example.ecommerce.utils.PriceUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +22,7 @@ class CheckTest {
 
     @TestFactory
     Stream<DynamicTest> dynamicCheckTests() {
+        String mask = PriceUtil.maskPrice(new BigDecimal("9.00"));
         Set<Method> allMethods = TestHelper.getMethodsForTesting();
 
         return allMethods.stream()

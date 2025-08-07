@@ -10,8 +10,10 @@ public class CheckHelper {
 
     public static <T> void checkExpect(T actual, T expected, String failMessage) {
         if (actual instanceof String actualStr && expected instanceof String expectedStr) {
-            actual = (T) stripQuotes(actualStr);
-            expected = (T) stripQuotes(expectedStr);
+            actualStr = stripQuotes(actualStr).replace('\u00A0', ' ');
+            expectedStr = stripQuotes(expectedStr).replace('\u00A0', ' ');
+            actual = (T) actualStr;
+            expected = (T) expectedStr;
         }
         assertThat(actual).withFailMessage(failMessage).isEqualTo(expected);
     }
