@@ -19,6 +19,7 @@ public class PriceUtil {
      * @throws IllegalArgumentException if unitPrice is null or negative, or if quantity is negative
      */
     @Check(validation = "check-expect %s 59.97", args = {"19.99", "3"})
+    @Check(validation = "check-expect %s 59.97", args = {"19.99", "4"})
     public static BigDecimal calculateTotal(BigDecimal unitPrice, int quantity) {
         if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Unit price invalid.");
@@ -39,6 +40,7 @@ public class PriceUtil {
     @Check(validation = "check-expect %s true", args = {"19.99"})
     @Check(validation = "check-expect %s false", args = {"-19.99"})
     @Check(validation = "check-expect %s true", args = {"0"})
+    @Check(validation = "check-expect %s true", args = {"-1"})
     public static boolean isValidPrice(BigDecimal price) {
         return price != null && price.compareTo(BigDecimal.ZERO) >= 0;
     }
@@ -50,6 +52,7 @@ public class PriceUtil {
      * @return the formatted price string (e.g., R$ 1.234,56)
      */
     @Check(validation = "check-expect %s 'R$ 9,00'", args = {"9.00"})
+    @Check(validation = "check-expect %s '$ 9,00'", args = {"9.00"})
     public static String formatPrice(BigDecimal price) {
         if (price == null) return null;
 

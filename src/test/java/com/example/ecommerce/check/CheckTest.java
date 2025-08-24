@@ -22,7 +22,6 @@ class CheckTest {
 
     @TestFactory
     Stream<DynamicTest> dynamicCheckTests() {
-        String mask = PriceUtil.maskPrice(new BigDecimal("9.00"));
         Set<Method> allMethods = TestHelper.getMethodsForTesting();
 
         return allMethods.stream()

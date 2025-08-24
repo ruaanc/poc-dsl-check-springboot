@@ -29,6 +29,7 @@ public class EmailUtil {
      */
     @Check(validation = "check-expect %s true", args = {"user@gmail.com"})
     @Check(validation = "check-expect %s false", args = {"user@gmail"})
+    @Check(validation = "check-expect %s true", args = {"user@gmail"})
     public static boolean isValidEmail(String email) {
         if (email == null || email.isBlank()) {
             return false;
