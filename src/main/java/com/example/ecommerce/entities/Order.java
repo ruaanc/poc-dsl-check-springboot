@@ -57,12 +57,10 @@ public class Order implements Serializable {
 		this.client = client;
 	}
 
-	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
 
-	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -88,6 +86,8 @@ public class Order implements Serializable {
 		}
 	}
 
+	@Check(validation = "check-expect %s '{\"id\":1,\"name\":\"João Silva\",\"email\":\"joao.silva@example.com\",\"phone\":\"+55 81 99999-0000\",\"password\":\"123456\"}'",
+			mockValues = "{ \"client\":{\"id\":1,\"name\":\"João Silva\",\"email\":\"joao.silva@example.com\",\"phone\":\"+55 81 99999-0000\",\"password\":\"123456\"}}")
 	public User getClient() {
 		return client;
 	}

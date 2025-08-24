@@ -24,33 +24,12 @@ public interface CheckGrammarVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCheckExpect(CheckGrammarParser.CheckExpectContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code checkMemberOf}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitCheckMemberOf(CheckGrammarParser.CheckMemberOfContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code checkRange}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitCheckRange(CheckGrammarParser.CheckRangeContext ctx);
-	/**
 	 * Visit a parse tree produced by the {@code checkEffect}
 	 * labeled alternative in {@link CheckGrammarParser#stmt}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitCheckEffect(CheckGrammarParser.CheckEffectContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code stringExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitStringExpr(CheckGrammarParser.StringExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code floatExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.
@@ -66,26 +45,12 @@ public interface CheckGrammarVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitIntExpr(CheckGrammarParser.IntExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code addSub}
+	 * Visit a parse tree produced by the {@code stringExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitAddSub(CheckGrammarParser.AddSubContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code parenExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitParenExpr(CheckGrammarParser.ParenExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code mulDiv}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitMulDiv(CheckGrammarParser.MulDivContext ctx);
+	T visitStringExpr(CheckGrammarParser.StringExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code idExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.

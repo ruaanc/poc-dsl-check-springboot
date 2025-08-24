@@ -8,7 +8,7 @@ class EcommerceApplicationTests {
 
 	@Test
 	void contextLoads() {
-		System.out.println("Rodando teste...");
+		System.out.println("Running test...");
 	}
 
 }

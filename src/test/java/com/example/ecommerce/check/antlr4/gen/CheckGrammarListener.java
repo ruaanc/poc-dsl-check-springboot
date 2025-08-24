@@ -30,30 +30,6 @@ public interface CheckGrammarListener extends ParseTreeListener {
 	 */
 	void exitCheckExpect(CheckGrammarParser.CheckExpectContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code checkMemberOf}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 */
-	void enterCheckMemberOf(CheckGrammarParser.CheckMemberOfContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code checkMemberOf}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 */
-	void exitCheckMemberOf(CheckGrammarParser.CheckMemberOfContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code checkRange}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 */
-	void enterCheckRange(CheckGrammarParser.CheckRangeContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code checkRange}
-	 * labeled alternative in {@link CheckGrammarParser#stmt}.
-	 * @param ctx the parse tree
-	 */
-	void exitCheckRange(CheckGrammarParser.CheckRangeContext ctx);
-	/**
 	 * Enter a parse tree produced by the {@code checkEffect}
 	 * labeled alternative in {@link CheckGrammarParser#stmt}.
 	 * @param ctx the parse tree
@@ -65,18 +41,6 @@ public interface CheckGrammarListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitCheckEffect(CheckGrammarParser.CheckEffectContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code stringExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void enterStringExpr(CheckGrammarParser.StringExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code stringExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void exitStringExpr(CheckGrammarParser.StringExprContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code floatExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.
@@ -102,41 +66,17 @@ public interface CheckGrammarListener extends ParseTreeListener {
 	 */
 	void exitIntExpr(CheckGrammarParser.IntExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code addSub}
+	 * Enter a parse tree produced by the {@code stringExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.
 	 * @param ctx the parse tree
 	 */
-	void enterAddSub(CheckGrammarParser.AddSubContext ctx);
+	void enterStringExpr(CheckGrammarParser.StringExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code addSub}
+	 * Exit a parse tree produced by the {@code stringExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.
 	 * @param ctx the parse tree
 	 */
-	void exitAddSub(CheckGrammarParser.AddSubContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code parenExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void enterParenExpr(CheckGrammarParser.ParenExprContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code parenExpr}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void exitParenExpr(CheckGrammarParser.ParenExprContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code mulDiv}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void enterMulDiv(CheckGrammarParser.MulDivContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code mulDiv}
-	 * labeled alternative in {@link CheckGrammarParser#expr}.
-	 * @param ctx the parse tree
-	 */
-	void exitMulDiv(CheckGrammarParser.MulDivContext ctx);
+	void exitStringExpr(CheckGrammarParser.StringExprContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code idExpr}
 	 * labeled alternative in {@link CheckGrammarParser#expr}.

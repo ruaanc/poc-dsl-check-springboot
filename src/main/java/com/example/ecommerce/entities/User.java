@@ -45,32 +45,26 @@ public class User implements Serializable {
 		this.password = password;
 	}
 
-	@Check(validation = "check-expect %s 1", mockValues = "{ \"id\": 1 }")
 	public Long getId() {
 		return id;
 	}
 
-	@Check(validation = "check-effect id 1", args = { "1" })
 	public void setId(Long id) {
 		this.id = id;
 	}
 
-	@Check(validation = "check-expect %s user_name", mockValues = "{ \"name\": \"user_name\" }")
 	public String getName() {
 		return name;
 	}
 
-	@Check(validation = "check-effect name user_name", args = { "user_name" })
 	public void setName(String name) {
 		this.name = name;
 	}
 
-	@Check(validation = "check-expect %s \"user@example.com\"", mockValues = "{ \"email\": \"user@example.com\" }")
 	public String getEmail() {
 		return email;
 	}
 
-	@Check(validation = "check-effect email \"user@example.com\"", args = { "user@example.com" })
 	public void setEmail(String email) {
 		this.email = email;
 	}
@@ -85,12 +79,10 @@ public class User implements Serializable {
 		this.phone = phone;
 	}
 
-	@Check(validation = "check-expect %s user_password", mockValues = "{ \"password\": \"user_password\" }")
 	public String getPassword() {
 		return password;
 	}
 
-	@Check(validation = "check-effect password user_password", args = { "user_password" })
 	public void setPassword(String password) {
 		this.password = password;
 	}

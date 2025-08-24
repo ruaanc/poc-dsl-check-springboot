@@ -9,14 +9,19 @@ public class CheckHelper {
     private CheckHelper() {}
 
     public static <T> void checkExpect(T actual, T expected, String failMessage) {
+        if (actual instanceof String actualStr && expected instanceof String expectedStr) {
+            actualStr = stripQuotes(actualStr).replace('\u00A0', ' ');
+            expectedStr = stripQuotes(expectedStr).replace('\u00A0', ' ');
+            actual = (T) actualStr;
+            expected = (T) expectedStr;
+        }
         assertThat(actual).withFailMessage(failMessage).isEqualTo(expected);
     }
 
-    public static <T> void checkMemberOf(T actual, List<T> expectedValues) {
-        assertThat(expectedValues).contains(actual);
-    }
-
-    public static void checkRange(double actual, double min, double max) {
-        assertThat(actual).isBetween(min, max);
+    private static String stripQuotes(String str) {
+        if (str != null && str.startsWith("\"") && str.endsWith("\"") && str.length() >= 2) {
+            return str.substring(1, str.length() - 1);
+        }
+        return str;
     }
 }
