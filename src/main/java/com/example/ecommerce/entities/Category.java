@@ -47,19 +47,18 @@ public class Category implements Serializable {
 	}
 
 	@Check(validation = "check-effect id 1", args = { "1" })
-	@Check(validation = "check-effect id 1", args = { "2" })
 	public void setId(Long id) {
 		this.id = id;
 	}
 
 	@Check(validation = "check-expect %s 'name'", mockValues = "{ \"name\": \"name\" }")
-	@Check(validation = "check-expect %s 'name'", mockValues = "{ \"name\": \"usuário\" }")
+//	@Check(validation = "check-expect %s 'name'", mockValues = "{ \"name\": \"usuário\" }")
 	public String getName() {
 		return name;
 	}
 
 	@Check(validation = "check-effect name 'category'", args = { "category" })
-	@Check(validation = "check-effect name 'category'", args = { "categoria" })
+//	@Check(validation = "check-effect name 'category'", args = { "categoria" })
 	public void setName(String name) {
 		this.name = name;
 	}

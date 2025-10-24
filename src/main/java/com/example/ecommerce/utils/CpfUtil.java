@@ -19,7 +19,7 @@ public class CpfUtil {
     }
 
     @Check(validation = "check-expect %s '***.***.789-01'", args = {"123.456.789-01"})
-    @Check(validation = "check-expect %s '***.**6.789-01'", args = {"123.456.789-01"})
+//    @Check(validation = "check-expect %s '***.**6.789-01'", args = {"123.456.789-01"})
     public static String maskCPF(String cpf) {
         if (cpf == null) return null;
 
