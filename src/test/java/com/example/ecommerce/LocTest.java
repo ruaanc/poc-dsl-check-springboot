@@ -60,10 +60,13 @@ class LocTest {
     }
 
     // Equivalente: @Check(validation = "check-expect %s true", args = {"user@gmail.com"})
+    // Equivalente: @Check(validation = "check-expect %s false", args = {"user@gmail"})
     @Test
-    void shouldReturnTrueWhenEmailIsValid() {
-        boolean result = EmailUtil.isValidEmail("user@gmail.com");
-        assertTrue(result);
+    void shouldValidateEmailCorrectly() {
+        boolean resultForCorrectEmail = EmailUtil.isValidEmail("user@gmail.com");
+        assertTrue(resultForCorrectEmail);
+        boolean resultForInCorrectEmail = EmailUtil.isValidEmail("user@gmail");
+        assertFalse(resultForInCorrectEmail);
     }
 
     // Equivalente: @Check(validation = "check-expect %s 59.97", args = {"19.99", "3"})
@@ -84,24 +87,16 @@ class LocTest {
     }
 
     // Equivalente: @Check(validation = "check-expect %s true", args = {"19.99"})
-    @Test
-    void shouldReturnTrueWhenPriceIsPositive() {
-        boolean result = PriceUtil.isValidPrice(new BigDecimal("19.99"));
-        assertTrue(result);
-    }
-
     // Equivalente: @Check(validation = "check-expect %s false", args = {"-19.99"})
-    @Test
-    void shouldReturnFalseWhenPriceIsNegative() {
-        boolean result = PriceUtil.isValidPrice(new BigDecimal("-19.99"));
-        assertFalse(result);
-    }
-
     // Equivalente: @Check(validation = "check-expect %s true", args = {"0"})
     @Test
-    void shouldReturnTrueWhenPriceIsZero() {
-        boolean result = PriceUtil.isValidPrice(BigDecimal.ZERO);
-        assertTrue(result);
+    void shouldValidatePriceCorrectly() {
+        boolean resultPositive = PriceUtil.isValidPrice(new BigDecimal("19.99"));
+        assertTrue(resultPositive);
+        boolean resultNegative = PriceUtil.isValidPrice(new BigDecimal("-19.99"));
+        assertFalse(resultNegative);
+        boolean resultZero = PriceUtil.isValidPrice(BigDecimal.ZERO);
+        assertTrue(resultZero);
     }
 
     // Equivalente: @Check(validation = "check-expect %s 'R$ 9,00'", args = {"9.00"})
